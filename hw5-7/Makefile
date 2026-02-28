@@ -12,3 +12,7 @@ setup: venv
 
 run: setup
 	${PY} src/manage.py runserver
+
+migrate: setup
+	${PY} src/manage.py migrate
+
