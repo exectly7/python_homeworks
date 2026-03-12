@@ -9,7 +9,7 @@ class UserViewSet(viewsets.ModelViewSet):
     serializer_class = UserSerializer
 
     @action(detail=True, methods=['get'])
-    def activity(self, request):
+    def activity(self, request, pk=None):
         user = self.get_object()
         post_count = Post.objects.filter(author=user).count()
         comment_count = Comment.objects.filter(post__author=user).count()
@@ -29,7 +29,7 @@ class PostViewSet(viewsets.ModelViewSet):
         return Response(posts)
 
     @action(detail=True, methods=['post'])
-    def like(self, request):
+    def like(self, request, pk=None):
         post = self.get_object()
         user_id = request.data.get('user_id')
         user = User.objects.get(id=user_id)
@@ -41,7 +41,7 @@ class CommentViewSet(viewsets.ModelViewSet):
     serializer_class = CommentSerializer
 
     @action(detail=True, methods=['post'])
-    def like(self, request):
+    def like(self, request, pk=None):
         comment = self.get_object()
         user_id = request.data.get('user_id')
         user = User.objects.get(id=user_id)
